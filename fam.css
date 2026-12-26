@@ -1,0 +1,297 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #17243A;
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.family {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 20px 25px;
+  overflow: hidden;
+}
+
+
+.header {
+  max-width: 850px;
+  margin: auto;
+  margin-bottom: 20px;
+}
+
+.small-title {
+  font-size: 8px;
+  color: #ffb54a;
+  letter-spacing: 3px;
+}
+
+.header h1 {
+  font-size: 30px;
+  margin-top: 7px;
+  font-weight: bold;
+}
+
+
+.timeline {
+  max-width: 850px;
+  margin: auto;
+}
+
+.family-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 215px;
+  gap: 25px;
+  animation: appear 1s ease both;
+}
+
+.family-item:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.family-item:nth-child(3) {
+  animation-delay: .3s;
+}
+
+.family-item:nth-child(4) {
+  animation-delay: .45s;
+}
+
+.family-item:nth-child(5) {
+  animation-delay: .6s;
+}
+
+.family-item:nth-child(6) {
+  animation-delay: .75s;
+}
+
+/* LEFT AND RIGHT */
+
+.family-item.left .photo {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.family-item.left .info {
+  grid-column: 2;
+  text-align: left;
+}
+
+.family-item.right .photo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.family-item.right .info {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+}
+
+/* PHOTO */
+
+.photo {
+  position: relative;
+  width: 155px;
+  height: 175px;
+  padding: 9px;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 8px 18px #004c4030;
+  transition: .5s;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.family-item:nth-child(odd) .photo {
+  transform: rotate(-5deg);
+}
+
+.family-item:nth-child(even) .photo {
+  transform: rotate(5deg);
+}
+
+.photo:hover {
+  transform: rotate(0deg) scale(1.08) !important;
+  box-shadow: 0 15px 30px #004c4060;
+  z-index: 5;
+}
+
+
+.photo-icon {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e87526;
+  border: 3px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  box-shadow: 0 3px 8px #004c4040;
+}
+
+
+.info {
+  max-width: 330px;
+}
+
+.role {
+  display: inline-block;
+  background: #fff;
+  color: #079b83;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 8px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.info h2 {
+  font-size: 22px;
+  margin-bottom: 9px;
+}
+
+.info p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #e3fff8;
+}
+
+.right .line {
+  margin-left: auto;
+}
+
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #d5fff5;
+  letter-spacing: 2px;
+}
+
+footer span {
+  color: #ffb54a;
+}
+
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@media (max-width: 550px) {
+
+  .family {
+    padding: 30px 10px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
+
+  .family-item {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 220px;
+  }
+
+  .family-item.left .photo,
+  .family-item.right .photo {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .family-item.left .info,
+  .family-item.right .info {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+  }
+
+  .family-item.right .photo {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .family-item.right .info {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .photo {
+    width: 85px;
+    height: 100px;
+    padding: 5px;
+  }
+
+  .photo-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 8px;
+    right: -7px;
+    bottom: -7px;
+    border-width: 2px;
+  }
+
+  .info {
+    width: 100%;
+  }
+
+  .role {
+    font-size: 6px;
+    padding: 3px 7px;
+    margin-bottom: 5px;
+  }
+
+  .info h2 {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .info p {
+    font-size: 8px;
+    line-height: 1.6;
+  }
+
+  .line {
+    width: 25px;
+    margin-top: 8px;
+  }
+
+  .family-item.right .line {
+    margin-left: auto;
+  }
+
+  footer {
+    font-size: 10px;
+  }
+}

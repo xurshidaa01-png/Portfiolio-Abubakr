@@ -1,0 +1,201 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #e2b81c; 
+  --gold-light: #f7d94f; 
+  --gold-dark: #a98308; 
+  --gold-deep: #c9a014; 
+  --text: #3a2c00;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+  background: linear-gradient(160deg, #f0c922, #d9ac12 60%, #c99d0f);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+}
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.gold-form {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 36px 36px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ecc524, #d4a812);
+  box-shadow:
+    14px 14px 30px var(--gold-dark),
+    -10px -10px 26px var(--gold-light);
+  animation: paydoBol 0.9s ease both;
+}
+
+@keyframes paydoBol {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.form-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+  text-shadow:
+    1px 1px 0 var(--gold-light),
+    -1px -1px 0 rgba(120, 90, 0, 0.25);
+}
+
+.gold-form-group {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.gold-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition:
+    transform 0.3s,
+    letter-spacing 0.3s,
+    color 0.3s;
+}
+
+.gold-form-group input,
+.gold-form-group textarea {
+  width: 100%;
+  padding: 15px 18px;
+  border: none;
+  outline: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: linear-gradient(145deg, #d1a712, #e0b71b);
+  box-shadow:
+    inset 5px 5px 10px var(--gold-dark),
+    inset -5px -5px 10px var(--gold-light);
+  transition:
+    box-shadow 0.35s,
+    transform 0.35s,
+    background 0.35s;
+}
+
+.gold-form-group textarea {
+  resize: none;
+  min-height: 130px;
+}
+
+.gold-form-group input::placeholder,
+.gold-form-group textarea::placeholder {
+  color: rgba(58, 44, 0, 0.45);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.gold-form-group:hover input,
+.gold-form-group:hover textarea {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 3px 3px 7px var(--gold-dark),
+    inset -3px -3px 7px var(--gold-light),
+    0 8px 14px rgba(120, 90, 0, 0.25);
+}
+
+.gold-form-group:hover label {
+  transform: translateX(6px);
+}
+
+.gold-form-group input:focus,
+.gold-form-group textarea:focus {
+  background: linear-gradient(145deg, #dcb21a, #ecc528);
+  box-shadow:
+    inset 6px 6px 12px var(--gold-dark),
+    inset -6px -6px 12px var(--gold-light),
+    0 0 0 3px rgba(255, 244, 170, 0.8);
+}
+
+.gold-form-group input:focus::placeholder,
+.gold-form-group textarea:focus::placeholder {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.gold-form-group:focus-within label {
+  transform: translateX(6px);
+  letter-spacing: 2px;
+  color: #000;
+}
+
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #4a3800;
+  background: linear-gradient(145deg, #fbe566, #eec41f);
+  box-shadow:
+    7px 7px 16px var(--gold-dark),
+    -6px -6px 14px var(--gold-light);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    letter-spacing 0.3s;
+}
+
+.submit-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+  transform: skewX(-25deg);
+}
+
+.submit-btn:hover {
+  transform: translateY(-4px);
+  letter-spacing: 4px;
+  box-shadow:
+    10px 14px 22px var(--gold-dark),
+    -6px -6px 14px var(--gold-light);
+}

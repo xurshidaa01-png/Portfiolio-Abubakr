@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aloqa</title>
+    <link rel="stylesheet" href="asd.css" />
+  </head>
+  <body>
+    <main class="wrapper">
+      <form
+        class="gold-form"
+        action="mailto:sizning@email.uz"
+        method="post"
+        enctype="text/plain"
+      >
+        <h1 class="form-title">Biz bilan bog'laning</h1>
+
+        <div class="gold-form-group">
+          <label for="name">To'liq ism</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Ismingizni yozing"
+            required
+          />
+        </div>
+
+        <div class="gold-form-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@mail.com"
+            required
+          />
+        </div>
+
+        <div class="gold-form-group">
+          <label for="message">Xabar</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Xabaringizni yozing..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Yuborish</button>
+      </form>
+    </main>
+  </body>
+</html>
